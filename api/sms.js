@@ -19,7 +19,7 @@ export default async function handler(req, res) {
     .replace(/ç/g,'c').replace(/Ç/g,'C')
 
   try {
-    const url = `https://api.netgsm.com.tr/sms/send/get/?usercode=2589110752&password=Karakoc72.&gsmno=${tel}&message=${encodeURIComponent(temizMesaj)}&msgheader=dondurmaevi`
+    const url = `https://api.netgsm.com.tr/sms/send/get/?usercode=${process.env.NETGSM_USERCODE}&password=${process.env.NETGSM_PASSWORD}&gsmno=${tel}&message=${encodeURIComponent(temizMesaj)}&msgheader=dondurmaevi`
     const response = await fetch(url)
     const text = await response.text()
     const kod = text.trim().split(' ')[0]
